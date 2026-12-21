@@ -43,18 +43,20 @@ export const PROFILE = {
   location: 'Recife, PE',
   photo: './images/eu.jpeg',
   email: 'jjac@cin.ufpe.br',
+  phone: '(81) 99754-4080',
   socials: {
     github: 'https://github.com/janailsinho',
-    linkedin: 'https://www.linkedin.com/in/jos%C3%A9-janailson-b037aa162/',
+    linkedin: 'https://www.linkedin.com/in/janailson/',
     instagram: 'https://www.instagram.com/janai1s0n/',
+    whatsapp: 'https://wa.me/5581997544080',
   },
   role: {
     pt: 'Ciência da Computação • UFPE',
     en: 'Computer Science • UFPE',
   },
   badge: {
-    pt: 'Em busca de estágio em Ciência de Dados & IA',
-    en: 'Seeking an internship in Data Science & AI',
+    pt: 'Disponível para oportunidades em IA & Dados',
+    en: 'Open to opportunities in AI & Data',
   },
   heroTitle: {
     pt: 'Transformando dados complexos em',
@@ -75,11 +77,11 @@ export const PROFILE = {
   aboutParagraphs: {
     pt: [
       'Sou aluno de Ciência da Computação na UFPE e estudo diariamente Inteligência Artificial, Machine Learning e Ciência de Dados para aprimorar minhas habilidades na área.',
-      'Estou em busca de oportunidade de estágio para atuar profissionalmente desenvolvendo modelos preditivos, arquiteturas de Deep Learning e soluções inteligentes que apoiem a tomada de decisão estratégica.',
+      'Estou em busca de oportunidades para atuar profissionalmente desenvolvendo modelos preditivos, arquiteturas de Deep Learning e soluções inteligentes que apoiem a tomada de decisão estratégica.',
     ],
     en: [
       'I am a Computer Science student at UFPE studying Artificial Intelligence, Machine Learning, and Data Science daily to sharpen my skills in the field.',
-      'I am looking for an internship opportunity to build predictive models, Deep Learning architectures, and intelligent data-driven solutions that support strategic decision-making.',
+      'I am looking for opportunities to build predictive models, Deep Learning architectures, and intelligent data-driven solutions that support strategic decision-making.',
     ],
   },
   experienceTitle: {
@@ -173,8 +175,8 @@ export const UI_TEXT = {
       en: "Let's talk about data & AI?",
     },
     subtitle: {
-      pt: 'Sinta-se à vontade para entrar em contato para oportunidades de estágio, colaborações em projetos de Machine Learning ou para trocar uma ideia sobre tecnologia.',
-      en: 'Feel free to reach out for internship opportunities, Machine Learning collaborations, or just to chat about technology.',
+      pt: 'Sinta-se à vontade para entrar em contato para oportunidades, colaborações em projetos de Machine Learning ou para trocar uma ideia sobre tecnologia.',
+      en: 'Feel free to reach out for opportunities, Machine Learning collaborations, or just to chat about technology.',
     },
     copyEmail: { pt: 'Copiar e-mail', en: 'Copy email' },
     copied: { pt: 'Copiado!', en: 'Copied!' },
@@ -211,8 +213,8 @@ export const STATS = [
     value: 'Recife, PE',
     label: { pt: 'Localização', en: 'Location' },
     detail: {
-      pt: 'Aberto a estágio remoto ou presencial',
-      en: 'Open to remote or on-site internships',
+      pt: 'Aberto a oportunidades remotas ou presenciais',
+      en: 'Open to remote or on-site opportunities',
     },
   },
 ];

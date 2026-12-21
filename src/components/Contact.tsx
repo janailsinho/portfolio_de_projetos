@@ -4,13 +4,13 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  FileText,
   Github,
   Instagram,
   Linkedin,
   Mail,
+  MessageCircle,
 } from 'lucide-react';
-import { PROFILE, RESUME_URL, UI_TEXT, type Lang } from '../data/portfolio';
+import { PROFILE, UI_TEXT, type Lang } from '../data/portfolio';
 
 interface ContactProps {
   lang: Lang;
@@ -32,7 +32,7 @@ export function Contact({ lang }: ContactProps) {
   const links = [
     {
       label: 'LinkedIn',
-      handle: 'josé-janailson',
+      handle: 'in/janailson',
       href: PROFILE.socials.linkedin,
       icon: Linkedin,
       color: 'text-sky-600 dark:text-sky-400 bg-sky-500/10',
@@ -52,11 +52,11 @@ export function Contact({ lang }: ContactProps) {
       color: 'text-pink-600 dark:text-pink-400 bg-pink-500/10',
     },
     {
-      label: UI_TEXT.resumeBtn[lang],
-      handle: 'PDF',
-      href: RESUME_URL,
-      icon: FileText,
-      color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
+      label: 'WhatsApp',
+      handle: PROFILE.phone,
+      href: PROFILE.socials.whatsapp,
+      icon: MessageCircle,
+      color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
     },
   ];
 
