@@ -3,8 +3,6 @@ import {
   ArrowRight,
   FileText,
   GraduationCap,
-  Cpu,
-  BarChart3,
 } from 'lucide-react';
 import { PROFILE, RESUME_URL, UI_TEXT, type Lang } from '../data/portfolio';
 
@@ -101,49 +99,6 @@ export function Hero({ lang }: HeroProps) {
               />
             </div>
           </div>
-
-          {/* Floating badge 1 */}
-          <motion.div
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -left-4 top-8 hidden items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white/90 px-3.5 py-2.5 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-surface-900/90 sm:flex"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
-              <Cpu className="h-4 w-4" />
-            </span>
-            <div className="leading-tight">
-              <p className="text-xs font-semibold text-slate-900 dark:text-white">
-                Deep Learning
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                PyTorch &amp; TensorFlow
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Floating badge 2 */}
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: 0.4,
-            }}
-            className="absolute -right-4 bottom-8 hidden items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white/90 px-3.5 py-2.5 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-surface-900/90 sm:flex"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">
-              <BarChart3 className="h-4 w-4" />
-            </span>
-            <div className="leading-tight">
-              <p className="text-xs font-semibold text-slate-900 dark:text-white">
-                {lang === 'pt' ? 'Ciência de Dados' : 'Data Science'}
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Python, SQL &amp; ML
-              </p>
-            </div>
-          </motion.div>
         </motion.div>
       </div>
     </section>
