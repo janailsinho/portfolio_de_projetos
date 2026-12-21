@@ -53,7 +53,7 @@ export function Contact({ lang }: ContactProps) {
     },
     {
       label: UI_TEXT.resumeBtn[lang],
-      handle: 'Google Docs',
+      handle: 'PDF',
       href: RESUME_URL,
       icon: FileText,
       color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
