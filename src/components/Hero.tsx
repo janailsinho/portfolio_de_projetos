@@ -2,9 +2,6 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   FileText,
-  Github,
-  Linkedin,
-  Mail,
   GraduationCap,
   Cpu,
   BarChart3,
@@ -79,40 +76,12 @@ export function Hero({ lang }: HeroProps) {
             </a>
           </div>
 
-          {/* Quick socials */}
-          <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+          {/* Role */}
+          <div className="mt-8 flex items-center text-sm text-slate-500 dark:text-slate-400">
             <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider">
               <GraduationCap className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
               {PROFILE.role[lang]}
             </span>
-            <span className="hidden h-4 w-px bg-slate-300 dark:bg-white/15 sm:block" />
-            <div className="flex items-center gap-2">
-              <a
-                href={PROFILE.socials.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/70 text-slate-700 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-white"
-              >
-                <Github className="h-4 w-4" />
-              </a>
-              <a
-                href={PROFILE.socials.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/70 text-slate-700 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-white"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                aria-label="E-mail"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/70 text-slate-700 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-indigo-400/60 dark:hover:text-white"
-              >
-                <Mail className="h-4 w-4" />
-              </a>
-            </div>
           </div>
         </motion.div>
 
