@@ -15,6 +15,7 @@ import {
   type Project,
   type ProjectCategoryId,
 } from '../data/portfolio';
+import { ToolIconRow } from './ToolIconRow';
 
 interface ProjectsProps {
   lang: Lang;
@@ -262,6 +263,11 @@ export function Projects({ lang }: ProjectsProps) {
               </div>
 
               <div className="space-y-6 p-6 sm:p-8">
+                <ToolIconRow
+                  tags={activeProject.tags}
+                  label={lang === 'pt' ? 'Ferramentas' : 'Tools'}
+                />
+
                 <div>
                   <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                     {UI_TEXT.projects.modalAbout[lang]}
@@ -286,17 +292,6 @@ export function Projects({ lang }: ProjectsProps) {
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {activeProject.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
                 </div>
 
                 <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-5 dark:border-white/10">
