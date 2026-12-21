@@ -10,17 +10,26 @@ import {
 import {
   PROJECTS,
   PROJECT_CATEGORIES,
+  UI_TEXT,
+  type Lang,
   type Project,
-  type ProjectCategory,
+  type ProjectCategoryId,
 } from '../data/portfolio';
 
-export function Projects() {
+interface ProjectsProps {
+  lang: Lang;
+}
+
+const getCategoryLabel = (id: ProjectCategoryId, lang: Lang) =>
+  PROJECT_CATEGORIES.find((cat) => cat.id === id)?.label[lang] ?? id;
+
+export function Projects({ lang }: ProjectsProps) {
   const [selectedCategory, setSelectedCategory] =
-    useState<ProjectCategory>('Todos');
+    useState<ProjectCategoryId>('all');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const filteredProjects =
-    selectedCategory === 'Todos'
+    selectedCategory === 'all'
       ? PROJECTS
       : PROJECTS.filter((project) =>
           project.categories.includes(selectedCategory),
@@ -52,14 +61,13 @@ export function Projects() {
         >
           <div>
             <span className="font-mono text-xs font-medium uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-              03. Portfólio
+              {UI_TEXT.projects.eyebrow[lang]}
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-              Projetos em Destaque
+              {UI_TEXT.projects.heading[lang]}
             </h2>
             <p className="mt-3 max-w-xl text-base text-slate-600 dark:text-slate-400">
-              Soluções práticas desenvolvidas com dados reais em Machine
-              Learning, Deep Learning, Séries Temporais e Visão Computacional.
+              {UI_TEXT.projects.subtitle[lang]}
             </p>
           </div>
         </motion.div>
@@ -71,14 +79,14 @@ export function Projects() {
           aria-label="Filtrar projetos por categoria"
         >
           {PROJECT_CATEGORIES.map((category) => {
-            const isSelected = selectedCategory === category;
+            const isSelected = selectedCategory === category.id;
             return (
               <button
-                key={category}
+                key={category.id}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => setSelectedCategory(category.id)}
                 className={`relative rounded-xl px-4 py-2 text-sm font-medium transition ${
                   isSelected
                     ? 'text-white'
@@ -92,7 +100,7 @@ export function Projects() {
                     className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 shadow-md shadow-indigo-500/25"
                   />
                 )}
-                {category}
+                {category.label[lang]}
               </button>
             );
           })}
@@ -116,11 +124,11 @@ export function Projects() {
                   type="button"
                   onClick={() => setActiveProject(project)}
                   className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200 text-left dark:bg-surface-800"
-                  aria-label={`Ver detalhes de ${project.title}`}
+                  aria-label={`${UI_TEXT.projects.details[lang]}: ${project.title[lang]}`}
                 >
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={project.title[lang]}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -131,19 +139,24 @@ export function Projects() {
                         key={cat}
                         className="rounded-md border border-white/20 bg-slate-950/60 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-md"
                       >
-                        {cat}
+                        {getCategoryLabel(cat, lang)}
                       </span>
                     ))}
+                    {project.note && (
+                      <span className="rounded-md border border-amber-300/30 bg-amber-500/30 px-2.5 py-0.5 text-[11px] font-medium text-amber-100 backdrop-blur-md">
+                        {project.note[lang]}
+                      </span>
+                    )}
                   </div>
                 </button>
 
                 {/* Body */}
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-xl font-bold leading-snug text-slate-900 dark:text-white">
-                    {project.title}
+                    {project.title[lang]}
                   </h3>
                   <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {project.shortDescription}
+                    {project.shortDescription[lang]}
                   </p>
 
                   {/* Tech tags */}
@@ -166,7 +179,7 @@ export function Projects() {
                       className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:border-indigo-400 hover:text-indigo-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:border-indigo-400/50 dark:hover:text-white"
                     >
                       <Eye className="h-3.5 w-3.5" />
-                      Detalhes
+                      {UI_TEXT.projects.details[lang]}
                     </button>
                     <a
                       href={project.githubUrl}
@@ -210,7 +223,7 @@ export function Projects() {
               <button
                 type="button"
                 onClick={() => setActiveProject(null)}
-                aria-label="Fechar modal"
+                aria-label={UI_TEXT.projects.close[lang]}
                 className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/60 text-white backdrop-blur transition hover:bg-slate-950/85"
               >
                 <X className="h-4 w-4" />
@@ -219,7 +232,7 @@ export function Projects() {
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-200 dark:bg-surface-800">
                 <img
                   src={activeProject.image}
-                  alt={activeProject.title}
+                  alt={activeProject.title[lang]}
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
@@ -230,15 +243,20 @@ export function Projects() {
                         key={cat}
                         className="rounded-md border border-white/25 bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur"
                       >
-                        {cat}
+                        {getCategoryLabel(cat, lang)}
                       </span>
                     ))}
+                    {activeProject.note && (
+                      <span className="rounded-md border border-amber-300/40 bg-amber-500/30 px-2.5 py-0.5 text-xs font-medium text-amber-100 backdrop-blur">
+                        {activeProject.note[lang]}
+                      </span>
+                    )}
                   </div>
                   <h3
                     id="modal-title"
                     className="font-display text-2xl font-bold text-white sm:text-3xl"
                   >
-                    {activeProject.title}
+                    {activeProject.title[lang]}
                   </h3>
                 </div>
               </div>
@@ -246,19 +264,19 @@ export function Projects() {
               <div className="space-y-6 p-6 sm:p-8">
                 <div>
                   <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                    Sobre o Projeto
+                    {UI_TEXT.projects.modalAbout[lang]}
                   </h4>
                   <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                    {activeProject.fullDescription}
+                    {activeProject.fullDescription[lang]}
                   </p>
                 </div>
 
                 <div>
                   <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                    Ferramentas &amp; Metodologia
+                    {UI_TEXT.projects.modalTools[lang]}
                   </h4>
                   <ul className="mt-3 space-y-2.5">
-                    {activeProject.highlights.map((item) => (
+                    {activeProject.highlights[lang].map((item) => (
                       <li
                         key={item}
                         className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300"
@@ -287,7 +305,7 @@ export function Projects() {
                     onClick={() => setActiveProject(null)}
                     className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5"
                   >
-                    Fechar
+                    {UI_TEXT.projects.close[lang]}
                   </button>
                   <a
                     href={activeProject.githubUrl}
@@ -296,7 +314,7 @@ export function Projects() {
                     className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500"
                   >
                     <Github className="h-4 w-4" />
-                    Ver Repositório no GitHub
+                    {UI_TEXT.projects.viewRepo[lang]}
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>

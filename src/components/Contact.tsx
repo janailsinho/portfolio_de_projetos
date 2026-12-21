@@ -4,14 +4,19 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  FileText,
   Github,
   Instagram,
   Linkedin,
   Mail,
 } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PROFILE, RESUME_URL, UI_TEXT, type Lang } from '../data/portfolio';
 
-export function Contact() {
+interface ContactProps {
+  lang: Lang;
+}
+
+export function Contact({ lang }: ContactProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -46,6 +51,13 @@ export function Contact() {
       icon: Instagram,
       color: 'text-pink-600 dark:text-pink-400 bg-pink-500/10',
     },
+    {
+      label: UI_TEXT.resumeBtn[lang],
+      handle: 'Google Docs',
+      href: RESUME_URL,
+      icon: FileText,
+      color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
+    },
   ];
 
   return (
@@ -63,15 +75,13 @@ export function Contact() {
           <div className="relative grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <span className="font-mono text-xs font-medium uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-                04. Contato
+                {UI_TEXT.contact.eyebrow[lang]}
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-                Vamos conversar sobre dados &amp; IA?
+                {UI_TEXT.contact.heading[lang]}
               </h2>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                Sinta-se à vontade para entrar em contato para oportunidades,
-                colaborações em projetos de Machine Learning ou apenas trocar
-                uma ideia sobre tecnologia.
+                {UI_TEXT.contact.subtitle[lang]}
               </p>
 
               {/* Email box with copy button */}
@@ -91,12 +101,12 @@ export function Contact() {
                   {copied ? (
                     <>
                       <Check className="h-4 w-4 text-emerald-500" />
-                      Copiado!
+                      {UI_TEXT.contact.copied[lang]}
                     </>
                   ) : (
                     <>
                       <Copy className="h-4 w-4" />
-                      Copiar e-mail
+                      {UI_TEXT.contact.copyEmail[lang]}
                     </>
                   )}
                 </button>

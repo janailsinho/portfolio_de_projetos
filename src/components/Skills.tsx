@@ -6,7 +6,16 @@ import {
   Terminal,
   CheckCircle2,
 } from 'lucide-react';
-import { SKILL_GROUPS, type SkillGroup } from '../data/portfolio';
+import {
+  SKILL_GROUPS,
+  UI_TEXT,
+  type Lang,
+  type SkillGroup,
+} from '../data/portfolio';
+
+interface SkillsProps {
+  lang: Lang;
+}
 
 const ICONS: Record<SkillGroup['icon'], typeof Database> = {
   database: Database,
@@ -15,7 +24,7 @@ const ICONS: Record<SkillGroup['icon'], typeof Database> = {
   terminal: Terminal,
 };
 
-export function Skills() {
+export function Skills({ lang }: SkillsProps) {
   return (
     <section id="habilidades" className="scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -27,15 +36,13 @@ export function Skills() {
           className="mb-12"
         >
           <span className="font-mono text-xs font-medium uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-            02. Stack &amp; Competências
+            {UI_TEXT.skills.eyebrow[lang]}
           </span>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            Habilidades Técnicas
+            {UI_TEXT.skills.heading[lang]}
           </h2>
           <p className="mt-3 max-w-2xl text-base text-slate-600 dark:text-slate-400">
-            Ferramentas, linguagens, frameworks e metodologias aplicadas na
-            construção de modelos preditivos, análises estatísticas e soluções
-            de dados ponta a ponta.
+            {UI_TEXT.skills.subtitle[lang]}
           </p>
         </motion.div>
 
@@ -60,16 +67,16 @@ export function Skills() {
                     </div>
                     <div>
                       <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                        {group.title}
+                        {group.title[lang]}
                       </h3>
                       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                        {group.subtitle}
+                        {group.subtitle[lang]}
                       </p>
                     </div>
                   </div>
 
                   <ul className="mt-6 space-y-2.5">
-                    {group.items.map((item) => (
+                    {group.items[lang].map((item) => (
                       <li
                         key={item}
                         className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300"

@@ -1,49 +1,47 @@
-export type ProjectCategory =
-  | 'Todos'
-  | 'Machine Learning'
-  | 'Deep Learning'
-  | 'Séries Temporais'
-  | 'Visão Computacional';
+export type Lang = 'pt' | 'en';
+
+export type ProjectCategoryId = 'all' | 'ml' | 'dl' | 'ts' | 'cv';
 
 export interface Project {
   id: string;
-  title: string;
-  shortDescription: string;
-  fullDescription: string;
+  title: Record<Lang, string>;
+  shortDescription: Record<Lang, string>;
+  fullDescription: Record<Lang, string>;
   image: string;
   githubUrl: string;
-  categories: Exclude<ProjectCategory, 'Todos'>[];
-  highlights: string[];
+  categories: Exclude<ProjectCategoryId, 'all'>[];
+  highlights: Record<Lang, string[]>;
   tags: string[];
+  note?: Record<Lang, string>;
 }
 
 export interface SkillGroup {
   id: string;
-  title: string;
-  subtitle: string;
+  title: Record<Lang, string>;
+  subtitle: Record<Lang, string>;
   icon: 'database' | 'brain' | 'chart' | 'terminal';
   accent: string;
-  items: string[];
+  items: Record<Lang, string[]>;
   badges: string[];
 }
 
+export interface TimelineItem {
+  id: string;
+  period: Record<Lang, string>;
+  title: Record<Lang, string>;
+  organization: string;
+  description: Record<Lang, string>;
+  tags: Record<Lang, string[]>;
+  icon: 'graduation' | 'users' | 'calendar';
+}
+
+export const RESUME_URL =
+  'https://docs.google.com/document/d/1NeinSTa69Nrsmwsq-zsn4ouBKEvTgxcRYjdmpHZoEcU/edit?tab=t.0';
+
 export const PROFILE = {
   name: 'Janailson Cunha',
-  fullName: 'José Janailson',
-  role: 'Ciência da Computação • UFPE',
-  badge: 'Disponível para oportunidades em IA & Dados',
-  heroTitle: 'Transformando dados complexos em',
-  heroHighlight: 'soluções inteligentes',
-  heroSubtitle:
-    'Olá, seja muito bem-vindo(a) ao meu portfólio de projetos em Inteligência Artificial e Ciência de Dados. Demonstro minhas habilidades na resolução de problemas reais com Machine Learning, Deep Learning e análise de dados.',
-  aboutTitle: 'Meu nome é Janailson Cunha',
-  aboutParagraphs: [
-    'Sou aluno de Ciência da Computação na UFPE e estudo diariamente Inteligência Artificial, Machine Learning e Ciência de Dados para aprimorar minhas habilidades na área.',
-    'Estou em busca de oportunidades para atuar profissionalmente desenvolvendo modelos preditivos, arquiteturas de Deep Learning e soluções inteligentes que apoiem a tomada de decisão estratégica.',
-  ],
-  experienceTitle: '5+ Projetos completos em IA e Ciência de Dados',
-  experienceDescription:
-    'Construção de soluções orientadas a dados e problemas reais, abrangendo desde a concepção estatística e engenharia de atributos até o treinamento de arquiteturas avançadas de Machine Learning e Deep Learning em produção.',
+  fullName: 'José Janailson de Arruda Cunha',
+  location: 'Recife, PE',
   photo: './images/eu.jpeg',
   email: 'jjac@cin.ufpe.br',
   socials: {
@@ -51,45 +49,273 @@ export const PROFILE = {
     linkedin: 'https://www.linkedin.com/in/jos%C3%A9-janailson-b037aa162/',
     instagram: 'https://www.instagram.com/janai1s0n/',
   },
+  role: {
+    pt: 'Ciência da Computação • UFPE',
+    en: 'Computer Science • UFPE',
+  },
+  badge: {
+    pt: 'Em busca de estágio em Ciência de Dados & IA',
+    en: 'Seeking an internship in Data Science & AI',
+  },
+  heroTitle: {
+    pt: 'Transformando dados complexos em',
+    en: 'Turning complex data into',
+  },
+  heroHighlight: {
+    pt: 'soluções inteligentes',
+    en: 'intelligent solutions',
+  },
+  heroSubtitle: {
+    pt: 'Estudante de Ciência da Computação na UFPE focado em Inteligência Artificial, Machine Learning, Deep Learning e Sistemas Conversacionais — aplicando teoria sólida em projetos práticos com dados reais.',
+    en: 'Computer Science student at UFPE focused on Artificial Intelligence, Machine Learning, Deep Learning, and Conversational Systems — applying solid foundations to practical projects with real data.',
+  },
+  aboutTitle: {
+    pt: 'Meu nome é Janailson Cunha',
+    en: 'My name is Janailson Cunha',
+  },
+  aboutParagraphs: {
+    pt: [
+      'Sou aluno de Ciência da Computação na UFPE e estudo diariamente Inteligência Artificial, Machine Learning e Ciência de Dados para aprimorar minhas habilidades na área.',
+      'Estou em busca de oportunidade de estágio para atuar profissionalmente desenvolvendo modelos preditivos, arquiteturas de Deep Learning e soluções inteligentes que apoiem a tomada de decisão estratégica.',
+    ],
+    en: [
+      'I am a Computer Science student at UFPE studying Artificial Intelligence, Machine Learning, and Data Science daily to sharpen my skills in the field.',
+      'I am looking for an internship opportunity to build predictive models, Deep Learning architectures, and intelligent data-driven solutions that support strategic decision-making.',
+    ],
+  },
+  experienceTitle: {
+    pt: '5+ Projetos completos em IA e Ciência de Dados',
+    en: '5+ End-to-End AI & Data Science Projects',
+  },
+  experienceDescription: {
+    pt: 'Construção de soluções orientadas a dados e problemas reais, abrangendo desde a concepção estatística e engenharia de atributos até o treinamento de arquiteturas de Machine Learning e Deep Learning.',
+    en: 'Building data-driven solutions for real-world problems, from statistical foundations and feature engineering to training Machine Learning and Deep Learning architectures.',
+  },
+};
+
+export const UI_TEXT = {
+  nav: {
+    pt: [
+      { label: 'Início', href: '#inicio' },
+      { label: 'Sobre', href: '#sobre' },
+      { label: 'Trajetória', href: '#trajetoria' },
+      { label: 'Habilidades', href: '#habilidades' },
+      { label: 'Projetos', href: '#projetos' },
+      { label: 'Contato', href: '#contato' },
+    ],
+    en: [
+      { label: 'Home', href: '#inicio' },
+      { label: 'About', href: '#sobre' },
+      { label: 'Journey', href: '#trajetoria' },
+      { label: 'Skills', href: '#habilidades' },
+      { label: 'Projects', href: '#projetos' },
+      { label: 'Contact', href: '#contato' },
+    ],
+  },
+  resumeBtn: {
+    pt: 'Currículo',
+    en: 'Resume',
+  },
+  hero: {
+    exploreProjects: { pt: 'Explorar Projetos', en: 'Explore Projects' },
+    contactMe: { pt: 'Entrar em Contato', en: 'Get in Touch' },
+  },
+  about: {
+    eyebrow: { pt: '01. Sobre mim', en: '01. About me' },
+    heading: {
+      pt: 'Construindo soluções inteligentes com base científica',
+      en: 'Building intelligent solutions with scientific rigor',
+    },
+    profileTag: { pt: 'Perfil', en: 'Profile' },
+    practiceTag: { pt: 'Experiências Práticas', en: 'Practical Experience' },
+  },
+  timeline: {
+    eyebrow: { pt: '02. Trajetória', en: '02. Journey' },
+    heading: {
+      pt: 'Formação Acadêmica & Atividades',
+      en: 'Education & Activities',
+    },
+    subtitle: {
+      pt: 'Base acadêmica sólida no Centro de Informática (CIn/UFPE) e participação ativa em projetos de extensão e seminários.',
+      en: 'Strong academic foundation at the Informatics Center (CIn/UFPE) with active participation in outreach projects and seminars.',
+    },
+  },
+  skills: {
+    eyebrow: { pt: '03. Stack & Competências', en: '03. Stack & Skills' },
+    heading: { pt: 'Habilidades Técnicas', en: 'Technical Skills' },
+    subtitle: {
+      pt: 'Ferramentas, linguagens, frameworks e metodologias aplicadas na construção de modelos preditivos, análises estatísticas e soluções de dados.',
+      en: 'Tools, languages, frameworks, and methodologies applied to build predictive models, statistical analyses, and data solutions.',
+    },
+  },
+  projects: {
+    eyebrow: { pt: '04. Portfólio', en: '04. Portfolio' },
+    heading: { pt: 'Projetos em Destaque', en: 'Featured Projects' },
+    subtitle: {
+      pt: 'Soluções práticas desenvolvidas com dados reais em Machine Learning, Deep Learning, Séries Temporais e Visão Computacional.',
+      en: 'Practical solutions developed with real data across Machine Learning, Deep Learning, Time Series, and Computer Vision.',
+    },
+    details: { pt: 'Detalhes', en: 'Details' },
+    modalAbout: { pt: 'Sobre o Projeto', en: 'About the Project' },
+    modalTools: {
+      pt: 'Ferramentas & Metodologia',
+      en: 'Tools & Methodology',
+    },
+    close: { pt: 'Fechar', en: 'Close' },
+    viewRepo: {
+      pt: 'Ver Repositório no GitHub',
+      en: 'View Repository on GitHub',
+    },
+  },
+  contact: {
+    eyebrow: { pt: '05. Contato', en: '05. Contact' },
+    heading: {
+      pt: 'Vamos conversar sobre dados & IA?',
+      en: "Let's talk about data & AI?",
+    },
+    subtitle: {
+      pt: 'Sinta-se à vontade para entrar em contato para oportunidades de estágio, colaborações em projetos de Machine Learning ou para trocar uma ideia sobre tecnologia.',
+      en: 'Feel free to reach out for internship opportunities, Machine Learning collaborations, or just to chat about technology.',
+    },
+    copyEmail: { pt: 'Copiar e-mail', en: 'Copy email' },
+    copied: { pt: 'Copiado!', en: 'Copied!' },
+  },
+  footer: {
+    rights: { pt: 'Todos os direitos reservados.', en: 'All rights reserved.' },
+    builtWith: {
+      pt: 'Feito com React · TypeScript · Tailwind · Framer Motion',
+      en: 'Built with React · TypeScript · Tailwind · Framer Motion',
+    },
+  },
 };
 
 export const STATS = [
   {
     value: '5+',
-    label: 'Projetos completos',
-    detail: 'Em IA e Ciência de Dados',
+    label: { pt: 'Projetos completos', en: 'Completed projects' },
+    detail: { pt: 'Em IA e Ciência de Dados', en: 'In AI & Data Science' },
   },
   {
     value: 'CIn • UFPE',
-    label: 'Graduação',
-    detail: 'Ciência da Computação',
+    label: { pt: 'Graduação', en: 'Undergraduate' },
+    detail: { pt: 'Ciência da Computação', en: 'Computer Science' },
   },
   {
     value: 'End-to-End',
-    label: 'Pipelines de ML',
-    detail: 'Da análise ao modelo treinado',
+    label: { pt: 'Pipelines de ML', en: 'ML Pipelines' },
+    detail: {
+      pt: 'Da análise ao modelo treinado',
+      en: 'From EDA to trained models',
+    },
   },
   {
-    value: 'Dados Reais',
-    label: 'Foco prático',
-    detail: 'Saúde, finanças, telecom e visão',
+    value: 'Recife, PE',
+    label: { pt: 'Localização', en: 'Location' },
+    detail: {
+      pt: 'Aberto a estágio remoto ou presencial',
+      en: 'Open to remote or on-site internships',
+    },
+  },
+];
+
+export const TIMELINE: TimelineItem[] = [
+  {
+    id: 'ufpe-cs',
+    period: { pt: '2024 – Presente', en: '2024 – Present' },
+    title: {
+      pt: 'Bacharelado em Ciência da Computação',
+      en: 'B.Sc. in Computer Science',
+    },
+    organization: 'Universidade Federal de Pernambuco (CIn • UFPE)',
+    description: {
+      pt: 'Duração prevista de 9 semestres, com foco em fundamentos teóricos sólidos e prática profissional. Disciplinas relevantes concluídas: Aprendizado de Máquina e Ciência de Dados, Algoritmos, Estatística e Probabilidade para Computação, Álgebra Vetorial e Linear para Computação, Redes Neurais, Deep Learning e IA Generativa.',
+      en: '9-semester program focused on solid theoretical foundations and hands-on practice. Completed relevant coursework: Machine Learning & Data Science, Algorithms, Statistics & Probability for Computing, Vector & Linear Algebra, Neural Networks, Deep Learning, and Generative AI.',
+    },
+    tags: {
+      pt: [
+        'Machine Learning',
+        'Deep Learning',
+        'IA Generativa',
+        'Estatística',
+        'Algoritmos',
+      ],
+      en: [
+        'Machine Learning',
+        'Deep Learning',
+        'Generative AI',
+        'Statistics',
+        'Algorithms',
+      ],
+    },
+    icon: 'graduation',
+  },
+  {
+    id: 'envelheser',
+    period: { pt: 'Extensão Universitária', en: 'University Outreach' },
+    title: {
+      pt: 'Projeto de Extensão EnvelheSer Digital',
+      en: 'EnvelheSer Digital Outreach Project',
+    },
+    organization: 'UFPE — Recife, PE',
+    description: {
+      pt: 'Desenvolvimento de habilidades interpessoais como comunicação oral e escrita e trabalho em equipe em projeto de extensão voltado à comunidade.',
+      en: 'Developed interpersonal skills such as oral and written communication and teamwork through a community-oriented university outreach project.',
+    },
+    tags: {
+      pt: ['Comunicação', 'Trabalho em Equipe', 'Extensão'],
+      en: ['Communication', 'Teamwork', 'Outreach'],
+    },
+    icon: 'users',
+  },
+  {
+    id: 'cin-events',
+    period: { pt: 'Participação Contínua', en: 'Ongoing' },
+    title: {
+      pt: 'Eventos & Seminários em Computação',
+      en: 'Computing Events & Seminars',
+    },
+    organization: 'Centro de Informática (CIn • UFPE)',
+    description: {
+      pt: 'Participação ativa em eventos e seminários promovidos pelo Centro de Informática (CIn) em Ciência da Computação na UFPE.',
+      en: 'Active participation in events and seminars hosted by the Informatics Center (CIn) in Computer Science at UFPE.',
+    },
+    tags: {
+      pt: ['Comunidade', 'Seminários', 'Pesquisa'],
+      en: ['Community', 'Seminars', 'Research'],
+    },
+    icon: 'calendar',
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'languages-db',
-    title: 'Linguagens de Programação & Bancos de Dados',
-    subtitle: 'Extração, manipulação, estatística e persistência de dados',
+    title: {
+      pt: 'Linguagens de Programação & Bancos de Dados',
+      en: 'Programming Languages & Databases',
+    },
+    subtitle: {
+      pt: 'Extração, manipulação, estatística e persistência de dados',
+      en: 'Data extraction, wrangling, statistics, and persistence',
+    },
     icon: 'database',
     accent: 'from-cyan-500/20 to-blue-500/20 text-cyan-500 dark:text-cyan-400',
-    items: [
-      'Python com foco em análise e modelagem de dados.',
-      'Web Scraping com Python.',
-      'SQL para extração e consulta de dados.',
-      'R para modelagem estatística.',
-      'Bancos de Dados SQLite, Postgres, MySQL, Oracle, MongoDB e Cassandra.',
-    ],
+    items: {
+      pt: [
+        'Python com foco em análise e modelagem de dados.',
+        'Web Scraping com Python.',
+        'SQL para extração e consulta de dados.',
+        'R para modelagem estatística.',
+        'Bancos de Dados SQLite, Postgres, MySQL, Oracle, MongoDB e Cassandra.',
+      ],
+      en: [
+        'Python focused on data analysis and modeling.',
+        'Web Scraping with Python.',
+        'SQL for data extraction and querying.',
+        'R for statistical modeling.',
+        'Databases: SQLite, Postgres, MySQL, Oracle, MongoDB, and Cassandra.',
+      ],
+    },
     badges: [
       'Python',
       'SQL',
@@ -105,18 +331,33 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'ml-dl',
-    title: 'Machine Learning & Deep Learning',
-    subtitle: 'Modelagem preditiva, redes neurais e otimização',
+    title: {
+      pt: 'Machine Learning & Deep Learning',
+      en: 'Machine Learning & Deep Learning',
+    },
+    subtitle: {
+      pt: 'Modelagem preditiva, redes neurais e otimização',
+      en: 'Predictive modeling, neural networks, and optimization',
+    },
     icon: 'brain',
     accent:
       'from-indigo-500/20 to-violet-500/20 text-indigo-500 dark:text-indigo-400',
-    items: [
-      'Estatística descritiva e inferencial.',
-      'Algoritmos de Regressão, Classificação e Clusterização.',
-      'Redes Neurais Profundas, Deep Learning e Visão Computacional.',
-      'Técnicas de balanceamento (SMOTE), seleção de atributos e otimização de hiperparâmetros (Optuna).',
-      'Frameworks e Bibliotecas: PyTorch, TensorFlow, Keras, Scikit-Learn e SciPy.',
-    ],
+    items: {
+      pt: [
+        'Estatística descritiva e inferencial.',
+        'Algoritmos de Regressão, Classificação e Clusterização.',
+        'Redes Neurais Profundas, Deep Learning e Visão Computacional.',
+        'Técnicas de balanceamento (SMOTE), seleção de atributos e otimização de hiperparâmetros (Optuna).',
+        'Frameworks e Bibliotecas: PyTorch, TensorFlow, Keras, Scikit-Learn e SciPy.',
+      ],
+      en: [
+        'Descriptive and inferential statistics.',
+        'Regression, Classification, and Clustering algorithms.',
+        'Deep Neural Networks, Deep Learning, and Computer Vision.',
+        'Class balancing (SMOTE), feature selection, and hyperparameter tuning (Optuna).',
+        'Frameworks & Libraries: PyTorch, TensorFlow, Keras, Scikit-Learn, and SciPy.',
+      ],
+    },
     badges: [
       'PyTorch',
       'TensorFlow',
@@ -125,21 +366,33 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'SciPy',
       'Optuna',
       'SMOTE',
-      'Estatística',
+      'IA Generativa',
       'Visão Computacional',
     ],
   },
   {
     id: 'dataviz',
-    title: 'Visualização de Dados',
-    subtitle: 'Storytelling analítico e dashboards executivos',
+    title: {
+      pt: 'Visualização de Dados',
+      en: 'Data Visualization',
+    },
+    subtitle: {
+      pt: 'Análise exploratória (EDA) e dashboards executivos',
+      en: 'Exploratory data analysis (EDA) and dashboards',
+    },
     icon: 'chart',
     accent:
       'from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400',
-    items: [
-      'Matplotlib, Seaborn, Plotly e Bokeh.',
-      'Power BI, Tableau, Metabase e Looker.',
-    ],
+    items: {
+      pt: [
+        'Matplotlib, Seaborn, Plotly e Bokeh.',
+        'Power BI, Tableau, Metabase e Looker.',
+      ],
+      en: [
+        'Matplotlib, Seaborn, Plotly, and Bokeh.',
+        'Power BI, Tableau, Metabase, and Looker.',
+      ],
+    },
     badges: [
       'Matplotlib',
       'Seaborn',
@@ -153,17 +406,31 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'engineering',
-    title: 'Engenharia de Software & Ferramentas',
-    subtitle: 'Versionamento, deploy, APIs e nuvem',
+    title: {
+      pt: 'Engenharia de Software & Ferramentas',
+      en: 'Software Engineering & Tools',
+    },
+    subtitle: {
+      pt: 'Versionamento, deploy, APIs e nuvem',
+      en: 'Version control, deployment, APIs, and cloud',
+    },
     icon: 'terminal',
     accent:
       'from-amber-500/20 to-orange-500/20 text-amber-600 dark:text-amber-400',
-    items: [
-      'Git, GitHub, GitLab, Cookiecutter, Virtual Environments e Docker.',
-      'Streamlit, Flask e construção de APIs em Python.',
-      'Cloud: AWS, Google Cloud Platform (GCP) e Azure.',
-      'SQLite3 Database.',
-    ],
+    items: {
+      pt: [
+        'Git, GitHub, GitLab, Cookiecutter, Virtual Environments e Docker.',
+        'Streamlit, Flask e construção de APIs em Python.',
+        'Cloud: AWS, Google Cloud Platform (GCP) e Azure.',
+        'Jupyter Notebooks e fundamentos de Sistemas Operacionais.',
+      ],
+      en: [
+        'Git, GitHub, GitLab, Cookiecutter, Virtual Environments, and Docker.',
+        'Streamlit, Flask, and building APIs in Python.',
+        'Cloud: AWS, Google Cloud Platform (GCP), and Azure.',
+        'Jupyter Notebooks and Operating Systems fundamentals.',
+      ],
+    },
     badges: [
       'Git',
       'GitHub',
@@ -175,102 +442,177 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'AWS',
       'GCP',
       'Azure',
-      'Cookiecutter',
+      'Jupyter',
     ],
   },
 ];
 
-export const PROJECT_CATEGORIES: ProjectCategory[] = [
-  'Todos',
-  'Machine Learning',
-  'Deep Learning',
-  'Séries Temporais',
-  'Visão Computacional',
+export const PROJECT_CATEGORIES: {
+  id: ProjectCategoryId;
+  label: Record<Lang, string>;
+}[] = [
+  { id: 'all', label: { pt: 'Todos', en: 'All' } },
+  { id: 'ml', label: { pt: 'Machine Learning', en: 'Machine Learning' } },
+  { id: 'dl', label: { pt: 'Deep Learning', en: 'Deep Learning' } },
+  { id: 'ts', label: { pt: 'Séries Temporais', en: 'Time Series' } },
+  { id: 'cv', label: { pt: 'Visão Computacional', en: 'Computer Vision' } },
 ];
 
 export const PROJECTS: Project[] = [
   {
     id: 'ensaio-ml',
-    title: 'Ensaio de Machine Learning',
-    shortDescription:
-      'Estudo comparativo de algoritmos de Classificação, Regressão e Agrupamento (Clusterização), com foco em ajuste de hiperparâmetros e generalização para mitigar overfitting e underfitting.',
-    fullDescription:
-      'Estudo comparativo aprofundado envolvendo algoritmos supervisionados e não supervisionados de Classificação, Regressão e Agrupamento (Clusterização). O foco principal está no ajuste sistemático de hiperparâmetros, validação cruzada e análise de generalização para mitigar problemas de overfitting e underfitting em diferentes cenários.',
+    title: {
+      pt: 'Ensaio de Machine Learning',
+      en: 'Machine Learning Benchmark Study',
+    },
+    shortDescription: {
+      pt: 'Estudo comparativo de algoritmos de Classificação, Regressão e Agrupamento (Clusterização), com foco em ajuste de hiperparâmetros e generalização para mitigar overfitting e underfitting.',
+      en: 'Comparative study of Classification, Regression, and Clustering algorithms focusing on hyperparameter tuning and generalization to mitigate overfitting and underfitting.',
+    },
+    fullDescription: {
+      pt: 'Estudo comparativo aprofundado envolvendo algoritmos supervisionados e não supervisionados de Classificação, Regressão e Agrupamento (Clusterização). O foco principal está no ajuste sistemático de hiperparâmetros, validação cruzada e análise de generalização para mitigar problemas de overfitting e underfitting em diferentes cenários.',
+      en: 'In-depth comparative study covering supervised and unsupervised Classification, Regression, and Clustering algorithms. Focuses on systematic hyperparameter tuning, cross-validation, and generalization analysis to mitigate overfitting and underfitting across different scenarios.',
+    },
     image: './images/ensaio.jpg',
     githubUrl: 'https://github.com/janailsinho/ensaio-machine-learning',
-    categories: ['Machine Learning'],
-    highlights: [
-      'Python, Pandas, NumPy, Scikit-Learn.',
-      'Algoritmos de Classificação, Regressão e Agrupamento.',
-      'Métricas de performance (R², MSE, RMSE, MAE, F1-Score, Silhouette Score, etc.).',
-    ],
-    tags: ['Python', 'Pandas', 'NumPy', 'Scikit-Learn', 'Clusterização'],
+    categories: ['ml'],
+    highlights: {
+      pt: [
+        'Python, Pandas, NumPy, Scikit-Learn.',
+        'Algoritmos de Classificação, Regressão e Agrupamento.',
+        'Métricas de performance (R², MSE, RMSE, MAE, F1-Score, Silhouette Score, etc.).',
+      ],
+      en: [
+        'Python, Pandas, NumPy, Scikit-Learn.',
+        'Classification, Regression, and Clustering algorithms.',
+        'Performance metrics (R², MSE, RMSE, MAE, F1-Score, Silhouette Score, etc.).',
+      ],
+    },
+    tags: ['Python', 'Pandas', 'NumPy', 'Scikit-Learn', 'Clustering'],
   },
   {
     id: 'predicao-cardiovascular',
-    title: 'Predição de Desfechos Cardiovasculares',
-    shortDescription:
-      'Estudo comparativo de modelos de aprendizado supervisionado voltados para a classificação de risco cardiovascular, lidando com desafios de forte desbalanceamento de classes em ambiente clínico.',
-    fullDescription:
-      'Pipeline completo de aprendizado supervisionado voltado à classificação de risco cardiovascular em dados clínicos reais. O projeto aborda diretamente o desafio de forte desbalanceamento de classes, combinando pipelines estruturados, balanceamento sintético e otimização automática de hiperparâmetros.',
+    title: {
+      pt: 'Predição de Desfechos Cardiovasculares',
+      en: 'Cardiovascular Outcome Prediction',
+    },
+    shortDescription: {
+      pt: 'Estudo comparativo de modelos de aprendizado supervisionado voltados para a classificação de risco cardiovascular, lidando com desafios de forte desbalanceamento de classes em ambiente clínico.',
+      en: 'Comparative study of supervised learning models for cardiovascular risk classification, tackling severe class imbalance in a clinical setting.',
+    },
+    fullDescription: {
+      pt: 'Pipeline completo de aprendizado supervisionado voltado à classificação de risco cardiovascular em dados clínicos reais. O projeto aborda diretamente o desafio de forte desbalanceamento de classes, combinando pipelines estruturados, balanceamento sintético e otimização automática de hiperparâmetros.',
+      en: 'Complete supervised learning pipeline for cardiovascular risk classification on real clinical data. Directly addresses severe class imbalance using structured pipelines, synthetic oversampling, and automated hyperparameter tuning.',
+    },
     image: './images/ensaio1.jpg',
     githubUrl: 'https://github.com/janailsinho/projeto_ml',
-    categories: ['Machine Learning'],
-    highlights: [
-      'Python para todo o pipeline de modelagem e manipulação de dados.',
-      'Scikit-Learn (Pipelines, Optuna) para otimização e validação.',
-      'SMOTE para tratamento de desbalanceamento de classes.',
-    ],
+    categories: ['ml'],
+    highlights: {
+      pt: [
+        'Python para todo o pipeline de modelagem e manipulação de dados.',
+        'Scikit-Learn (Pipelines, Optuna) para otimização e validação.',
+        'SMOTE para tratamento de desbalanceamento de classes.',
+      ],
+      en: [
+        'Python across the entire modeling and data processing pipeline.',
+        'Scikit-Learn (Pipelines, Optuna) for optimization and validation.',
+        'SMOTE to handle severe class imbalance.',
+      ],
+    },
     tags: ['Python', 'Scikit-Learn', 'Optuna', 'SMOTE', 'Pipelines'],
   },
   {
     id: 'previsao-bitcoin',
-    title: 'Previsão de Preço de Bitcoin com LSTM',
-    shortDescription:
-      'Desenvolvimento de modelo de séries temporais utilizando redes neurais LSTM com análise multivariada e otimização de hiperparâmetros com Optuna para prever o preço de fechamento do Bitcoin (2017-2023).',
-    fullDescription:
-      'Modelo preditivo de séries temporais financeiras baseado em redes neurais recorrentes LSTM (Long Short-Term Memory) com análise multivariada. Inclui busca e sintonia automatizada de hiperparâmetros via Optuna para prever o preço de fechamento do Bitcoin no período de 2017 a 2023.',
+    title: {
+      pt: 'Previsão de Preço de Bitcoin com LSTM',
+      en: 'Bitcoin Price Forecasting with LSTM',
+    },
+    shortDescription: {
+      pt: 'Desenvolvimento de modelo de séries temporais utilizando redes neurais LSTM com análise multivariada e otimização de hiperparâmetros com Optuna para prever o preço de fechamento do Bitcoin (2017-2023).',
+      en: 'Time series forecasting model using LSTM neural networks with multivariate analysis and Optuna hyperparameter tuning to predict Bitcoin closing prices (2017–2023).',
+    },
+    fullDescription: {
+      pt: 'Modelo preditivo de séries temporais financeiras baseado em redes neurais recorrentes LSTM (Long Short-Term Memory) com análise multivariada. Inclui busca e sintonia automatizada de hiperparâmetros via Optuna para prever o preço de fechamento do Bitcoin no período de 2017 a 2023.',
+      en: 'Financial time series forecasting model built with multivariate LSTM (Long Short-Term Memory) recurrent neural networks. Includes automated hyperparameter search and tuning via Optuna to predict Bitcoin closing prices from 2017 to 2023.',
+    },
     image: './images/ensaio2.jpg',
     githubUrl: 'https://github.com/janailsinho/redes-neurais-previsao-bitcoin',
-    categories: ['Deep Learning', 'Séries Temporais'],
-    highlights: [
-      'Python, PyTorch, LSTM.',
-      'Optuna para busca e sintonia de hiperparâmetros.',
-      'Pandas, NumPy e Matplotlib para manipulação e visualização de séries temporais.',
-    ],
-    tags: ['PyTorch', 'LSTM', 'Optuna', 'Séries Temporais', 'Matplotlib'],
+    categories: ['dl', 'ts'],
+    highlights: {
+      pt: [
+        'Python, PyTorch, LSTM.',
+        'Optuna para busca e sintonia de hiperparâmetros.',
+        'Pandas, NumPy e Matplotlib para manipulação e visualização de séries temporais.',
+      ],
+      en: [
+        'Python, PyTorch, LSTM.',
+        'Optuna for hyperparameter search and tuning.',
+        'Pandas, NumPy, and Matplotlib for time series processing and visualization.',
+      ],
+    },
+    tags: ['PyTorch', 'LSTM', 'Optuna', 'Time Series', 'Matplotlib'],
   },
   {
     id: 'churn-telecom',
-    title: 'Previsão de Churn em Telecomunicações',
-    shortDescription:
-      'Projeto focado na identificação e previsão de cancelamento de clientes (churn) no setor de telecomunicações, utilizando múltiplos classificadores de Machine Learning e Redes Neurais.',
-    fullDescription:
-      'Solução analítica e preditiva orientada à retenção de clientes no setor de telecomunicações. Compara múltiplos classificadores clássicos de Machine Learning e arquiteturas de Redes Neurais para identificar padrões associados ao cancelamento (churn), apoiando decisões estratégicas de negócio.',
+    title: {
+      pt: 'Previsão de Churn em Telecomunicações',
+      en: 'Telecom Churn Prediction',
+    },
+    note: {
+      pt: 'Projeto final da disciplina',
+      en: 'Final course project',
+    },
+    shortDescription: {
+      pt: 'Projeto final da disciplina focado na identificação e previsão de cancelamento de clientes (churn) no setor de telecomunicações, utilizando múltiplos classificadores de Machine Learning e Redes Neurais.',
+      en: 'Final course project focused on identifying and predicting customer churn in telecommunications using multiple Machine Learning classifiers and Neural Networks.',
+    },
+    fullDescription: {
+      pt: 'Solução analítica e preditiva orientada à retenção de clientes no setor de telecomunicações. Compara múltiplos classificadores clássicos de Machine Learning e arquiteturas de Redes Neurais para identificar padrões associados ao cancelamento (churn), apoiando decisões estratégicas de negócio.',
+      en: 'Analytical and predictive solution aimed at customer retention in the telecom sector. Compares multiple classical Machine Learning classifiers and Neural Network architectures to identify churn patterns and support strategic business decisions.',
+    },
     image: './images/ensaio3.jpg',
     githubUrl: 'https://github.com/janailsinho/redes_neurais_churn_prediction',
-    categories: ['Machine Learning', 'Deep Learning'],
-    highlights: [
-      'Python, Scikit-Learn, PyTorch.',
-      'Pandas e Seaborn para tratamento e visualização analítica.',
-    ],
+    categories: ['ml', 'dl'],
+    highlights: {
+      pt: [
+        'Python, Scikit-Learn, PyTorch.',
+        'Pandas e Seaborn para tratamento e visualização analítica.',
+      ],
+      en: [
+        'Python, Scikit-Learn, PyTorch.',
+        'Pandas and Seaborn for data preparation and analytical visualization.',
+      ],
+    },
     tags: ['Python', 'Scikit-Learn', 'PyTorch', 'Pandas', 'Seaborn'],
   },
   {
     id: 'identificacao-incendios',
-    title: 'Identificação de Incêndios com Deep Learning',
-    shortDescription:
-      'Desenvolvimento de modelo de Deep Learning baseado em visão computacional para detecção e identificação automatizada de focos de incêndio em imagens.',
-    fullDescription:
-      'Aplicação de Deep Learning voltada à visão computacional para a detecção e identificação automatizada de focos de incêndio em imagens. Explora arquiteturas modernas de redes neurais profundas em PyTorch para classificação visual robusta.',
+    title: {
+      pt: 'Identificação de Incêndios com Deep Learning',
+      en: 'Wildfire Detection with Deep Learning',
+    },
+    shortDescription: {
+      pt: 'Desenvolvimento de modelo de Deep Learning baseado em visão computacional para detecção e identificação automatizada de focos de incêndio em imagens.',
+      en: 'Deep Learning computer vision model for automated detection and identification of fire outbreaks in images.',
+    },
+    fullDescription: {
+      pt: 'Aplicação de Deep Learning voltada à visão computacional para a detecção e identificação automatizada de focos de incêndio em imagens. Explora arquiteturas modernas de redes neurais profundas em PyTorch para classificação visual robusta.',
+      en: 'Computer vision Deep Learning application for automated detection and identification of fire outbreaks in images. Explores modern deep neural network architectures in PyTorch for robust visual classification.',
+    },
     image: './images/ensaio4.jpg',
     githubUrl:
       'https://github.com/janailsinho/deep_learning_identificacao_de_incendios',
-    categories: ['Deep Learning', 'Visão Computacional'],
-    highlights: [
-      'Python, PyTorch.',
-      'Conceitos avançados de Deep Learning e Visão Computacional.',
-    ],
-    tags: ['Python', 'PyTorch', 'Deep Learning', 'Visão Computacional'],
+    categories: ['dl', 'cv'],
+    highlights: {
+      pt: [
+        'Python, PyTorch.',
+        'Conceitos avançados de Deep Learning e Visão Computacional.',
+      ],
+      en: [
+        'Python, PyTorch.',
+        'Advanced Deep Learning and Computer Vision concepts.',
+      ],
+    },
+    tags: ['Python', 'PyTorch', 'Deep Learning', 'Computer Vision'],
   },
 ];

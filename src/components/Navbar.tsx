@@ -1,22 +1,22 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
-import { Menu, Moon, Sun, X, Sparkles } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { FileText, Menu, Moon, Sun, X, Sparkles } from 'lucide-react';
+import { PROFILE, RESUME_URL, UI_TEXT, type Lang } from '../data/portfolio';
 
 interface NavbarProps {
   isDark: boolean;
   onToggleTheme: () => void;
+  lang: Lang;
+  onToggleLang: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Início', href: '#inicio' },
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Habilidades', href: '#habilidades' },
-  { label: 'Projetos', href: '#projetos' },
-  { label: 'Contato', href: '#contato' },
-];
-
-export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
+export function Navbar({
+  isDark,
+  onToggleTheme,
+  lang,
+  onToggleLang,
+}: NavbarProps) {
+  const navLinks = UI_TEXT.nav[lang];
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('#inicio');
@@ -30,10 +30,13 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
-      const offsets = NAV_LINKS.map((link) => {
+      const offsets = UI_TEXT.nav.pt.map((link) => {
         const el = document.querySelector(link.href);
         if (!el) return { href: link.href, top: Number.POSITIVE_INFINITY };
-        return { href: link.href, top: Math.abs(el.getBoundingClientRect().top - 120) };
+        return {
+          href: link.href,
+          top: Math.abs(el.getBoundingClientRect().top - 120),
+        };
       });
       offsets.sort((a, b) => a.top - b.top);
       if (offsets[0]) setActiveSection(offsets[0].href);
@@ -76,14 +79,14 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
-          {NAV_LINKS.map((link) => {
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
+          {navLinks.map((link) => {
             const isActive = activeSection === link.href;
             return (
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
                     ? 'text-indigo-600 dark:text-white'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -103,6 +106,27 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-500/20 dark:border-indigo-400/30 dark:text-indigo-300 sm:inline-flex"
+          >
+            <FileText className="h-3.5 w-3.5" />
+            {UI_TEXT.resumeBtn[lang]}
+          </a>
+
+          <button
+            type="button"
+            onClick={onToggleLang}
+            aria-label={
+              lang === 'pt' ? 'Switch to English' : 'Mudar para Português'
+            }
+            className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-white/80 px-2.5 font-mono text-xs font-semibold text-slate-700 transition hover:border-indigo-400 hover:text-indigo-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-indigo-400/50 dark:hover:text-white"
+          >
+            {lang === 'pt' ? 'EN' : 'PT'}
+          </button>
+
           <button
             type="button"
             onClick={onToggleTheme}
@@ -117,7 +141,7 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Abrir menu"
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-700 transition dark:border-white/10 dark:bg-white/5 dark:text-slate-300 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-700 transition dark:border-white/10 dark:bg-white/5 dark:text-slate-300 lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -132,11 +156,11 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-surface-950/95 md:hidden"
+            className="overflow-hidden border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-surface-950/95 lg:hidden"
             aria-label="Menu mobile"
           >
             <div className="flex flex-col gap-1 px-4 py-3">
-              {NAV_LINKS.map((link) => (
+              {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -150,6 +174,16 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
                   {link.label}
                 </a>
               ))}
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="mt-1 inline-flex items-center gap-2 rounded-lg bg-indigo-500/10 px-3 py-2.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300"
+              >
+                <FileText className="h-4 w-4" />
+                {UI_TEXT.resumeBtn[lang]}
+              </a>
             </div>
           </motion.nav>
         )}

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
+  FileText,
   Github,
   Linkedin,
   Mail,
@@ -8,9 +9,13 @@ import {
   Cpu,
   BarChart3,
 } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PROFILE, RESUME_URL, UI_TEXT, type Lang } from '../data/portfolio';
 
-export function Hero() {
+interface HeroProps {
+  lang: Lang;
+}
+
+export function Hero({ lang }: HeroProps) {
   return (
     <section
       id="inicio"
@@ -34,19 +39,19 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            {PROFILE.badge}
+            {PROFILE.badge[lang]}
           </div>
 
           <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.5rem]">
-            {PROFILE.heroTitle}{' '}
+            {PROFILE.heroTitle[lang]}{' '}
             <span className="bg-gradient-to-r from-indigo-500 via-cyan-500 to-violet-500 bg-clip-text text-transparent">
-              {PROFILE.heroHighlight}
+              {PROFILE.heroHighlight[lang]}
             </span>
             .
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-            {PROFILE.heroSubtitle}
+            {PROFILE.heroSubtitle[lang]}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -54,14 +59,23 @@ export function Hero() {
               href="#projetos"
               className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 hover:shadow-indigo-500/40"
             >
-              Explorar Projetos
+              {UI_TEXT.hero.exploreProjects[lang]}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
-              href="#contato"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-6 py-3 text-sm font-semibold text-slate-800 backdrop-blur transition hover:border-indigo-400 hover:text-indigo-600 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-indigo-400/60 dark:hover:bg-white/10"
+              href={RESUME_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-indigo-400/40 bg-indigo-500/10 px-5 py-3 text-sm font-semibold text-indigo-700 backdrop-blur transition hover:bg-indigo-500/20 dark:border-indigo-400/30 dark:text-indigo-200"
             >
-              Entrar em Contato
+              <FileText className="h-4 w-4" />
+              {UI_TEXT.resumeBtn[lang]}
+            </a>
+            <a
+              href="#contato"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 backdrop-blur transition hover:border-indigo-400 hover:text-indigo-600 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-indigo-400/60 dark:hover:bg-white/10"
+            >
+              {UI_TEXT.hero.contactMe[lang]}
             </a>
           </div>
 
@@ -69,7 +83,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
             <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider">
               <GraduationCap className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
-              {PROFILE.role}
+              {PROFILE.role[lang]}
             </span>
             <span className="hidden h-4 w-px bg-slate-300 dark:bg-white/15 sm:block" />
             <div className="flex items-center gap-2">
@@ -141,7 +155,12 @@ export function Hero() {
           {/* Floating badge 2 */}
           <motion.div
             animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+            transition={{
+              duration: 5,
+              repeat: Infinity,
+              ease: 'easeInOut',
+              delay: 0.4,
+            }}
             className="absolute -right-4 bottom-8 hidden items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white/90 px-3.5 py-2.5 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-surface-900/90 sm:flex"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">
@@ -149,7 +168,7 @@ export function Hero() {
             </span>
             <div className="leading-tight">
               <p className="text-xs font-semibold text-slate-900 dark:text-white">
-                Ciência de Dados
+                {lang === 'pt' ? 'Ciência de Dados' : 'Data Science'}
               </p>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Python, SQL &amp; ML
