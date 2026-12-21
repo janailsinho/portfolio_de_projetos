@@ -35,7 +35,8 @@ export interface TimelineItem {
   icon: 'graduation' | 'users' | 'calendar';
 }
 
-export const RESUME_URL = './Janailson-Cunha_CV_PT.pdf';
+export const RESUME_URL =
+  'https://docs.google.com/document/d/1NeinSTa69Nrsmwsq-zsn4ouBKEvTgxcRYjdmpHZoEcU/preview';
 
 export const PROFILE = {
   name: 'Janailson Cunha',
