@@ -471,28 +471,26 @@ export const PROJECTS: Project[] = [
       en: 'In production',
     },
     shortDescription: {
-      pt: 'Previsão de vendas diárias para as próximas 6 semanas da rede Rossmann com XGBoost (MAPE 9,10%), API REST em produção no Render (Flask + Gunicorn) e integração com bot no Telegram.',
-      en: 'Daily sales forecast for the next 6 weeks across the Rossmann chain using XGBoost (9.10% MAPE), production REST API on Render (Flask + Gunicorn), and Telegram bot integration.',
+      pt: 'Previsão de vendas diárias para as próximas 6 semanas da rede Rossmann com XGBoost, API REST em produção no Render (Flask + Gunicorn) e integração com bot no Telegram.',
+      en: 'Daily sales forecast for the next 6 weeks across the Rossmann chain using XGBoost, a production REST API on Render (Flask + Gunicorn), and Telegram bot integration.',
     },
     fullDescription: {
-      pt: 'Projeto ponta a ponta de Ciência de Dados para prever vendas diárias da rede Rossmann com 6 semanas de antecedência, apoiando decisões de estoque, escalas e fluxo de caixa. Inclui seleção de 23 atributos com Boruta, encoding cíclico (seno/cosseno), validação cruzada temporal (5 dobras de 6 semanas) e otimização do XGBoost com Random Search (MAPE de 9,10% e MAE de 637,64 vs. 1370,96 no baseline). Deploy otimizado no Render gratuito (formato nativo .ubj + xgboost-cpu, reduzindo o pico de RAM de 535,7 MB para 431,3 MB) e consumo via bot no Telegram.',
-      en: 'End-to-end Data Science project forecasting daily Rossmann sales 6 weeks ahead to support inventory, staffing, and cash-flow planning. Includes Boruta feature selection (23 features), cyclical encoding (sin/cos), temporal cross-validation (5 folds of 6 weeks), and Random Search tuning on XGBoost (9.10% MAPE and 637.64 MAE vs. 1370.96 baseline). Optimized deployment on Render free tier (native .ubj format + xgboost-cpu, lowering peak RAM from 535.7 MB to 431.3 MB) with a Telegram bot interface.',
+      pt: 'Projeto ponta a ponta de Ciência de Dados voltado à previsão de vendas diárias da rede Rossmann com 6 semanas de antecedência, apoiando decisões de estoque, escalas e fluxo de caixa. Inclui engenharia de atributos temporais, seleção de variáveis com Boruta, validação cruzada temporal e otimização do XGBoost, com deploy da API em produção na nuvem e consulta via bot no Telegram.',
+      en: 'End-to-end Data Science project forecasting daily Rossmann sales 6 weeks ahead to support inventory, staffing, and cash-flow planning. Covers temporal feature engineering, Boruta feature selection, temporal cross-validation, and XGBoost tuning, deployed as a cloud REST API with Telegram bot integration.',
     },
     image: './images/rossmann.jpg',
     githubUrl: 'https://github.com/janailsinho/rossmann',
     categories: ['ml', 'ts'],
     highlights: {
       pt: [
-        'XGBoost Regressor otimizado (Random Search): MAE 637,64 | MAPE 9,10% | RMSE 955,98.',
-        'Previsão central de R$ 281,76M para a rede nas próximas 6 semanas (pior: R$ 281,05M | melhor: R$ 282,48M).',
-        'Seleção de 23 atributos com Boruta, transformação logarítmica e encoding cíclico (sin/cos).',
-        'Deploy em produção no Render (API Flask + Gunicorn + Bot no Telegram) otimizado com .ubj e xgboost-cpu.',
+        'Python, XGBoost e validação cruzada temporal.',
+        'Seleção de atributos com Boruta e encoding cíclico (sin/cos).',
+        'API REST em produção no Render (Flask + Gunicorn) com bot no Telegram.',
       ],
       en: [
-        'Tuned XGBoost Regressor (Random Search): MAE 637.64 | MAPE 9.10% | RMSE 955.98.',
-        'Central forecast of R$ 281.76M across the store chain for the next 6 weeks (worst: R$ 281.05M | best: R$ 282.48M).',
-        '23 features selected with Boruta, log target transform, and cyclical encoding (sin/cos).',
-        'Deployed in production on Render (Flask + Gunicorn API + Telegram Bot) optimized with .ubj and xgboost-cpu.',
+        'Python, XGBoost, and temporal cross-validation.',
+        'Feature selection with Boruta and cyclical encoding (sin/cos).',
+        'Production REST API on Render (Flask + Gunicorn) with Telegram bot.',
       ],
     },
     tags: [
