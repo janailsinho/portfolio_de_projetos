@@ -1,10 +1,14 @@
 import {
+  siFlask,
+  siGunicorn,
   siNumpy,
   siOptuna,
   siPandas,
   siPytorch,
+  siRender,
   siScikitlearn,
   siPython,
+  siTelegram,
   type SimpleIcon,
 } from 'simple-icons';
 import {
@@ -13,11 +17,13 @@ import {
   BrainCircuit,
   Cpu,
   Eye,
+  Filter,
   Scale,
   Shapes,
   TrendingUp,
   Workflow,
   Wrench,
+  Zap,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -33,6 +39,10 @@ const BRAND_ICONS: Record<string, SimpleIcon> = {
   'Scikit-Learn': siScikitlearn,
   PyTorch: siPytorch,
   Optuna: siOptuna,
+  Flask: siFlask,
+  Gunicorn: siGunicorn,
+  Render: siRender,
+  Telegram: siTelegram,
 };
 
 const LUCIDE_ICONS: Record<string, LucideIcon> = {
@@ -45,6 +55,8 @@ const LUCIDE_ICONS: Record<string, LucideIcon> = {
   Seaborn: Activity,
   'Deep Learning': Cpu,
   'Computer Vision': Eye,
+  XGBoost: Zap,
+  Boruta: Filter,
 };
 
 export function ToolIconRow({ tags, label }: ToolIconRowProps) {
