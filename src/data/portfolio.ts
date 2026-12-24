@@ -229,8 +229,8 @@ export const TIMELINE: TimelineItem[] = [
     },
     organization: 'Universidade Federal de Pernambuco (CIn • UFPE)',
     description: {
-      pt: 'Duração prevista de 9 semestres, com foco em fundamentos teóricos sólidos e prática profissional. Disciplinas relevantes concluídas: Aprendizado de Máquina e Ciência de Dados, Algoritmos, Estatística e Probabilidade para Computação, Álgebra Vetorial e Linear para Computação, Redes Neurais, Deep Learning e IA Generativa.',
-      en: '9-semester program focused on solid theoretical foundations and hands-on practice. Completed relevant coursework: Machine Learning & Data Science, Algorithms, Statistics & Probability for Computing, Vector & Linear Algebra, Neural Networks, Deep Learning, and Generative AI.',
+      pt: 'Foco em fundamentos teóricos sólidos e prática profissional. Disciplinas relevantes concluídas: Aprendizado de Máquina e Ciência de Dados, Algoritmos, Estatística e Probabilidade para Computação, Álgebra Vetorial e Linear para Computação, Redes Neurais, Deep Learning e IA Generativa.',
+      en: 'Focused on solid theoretical foundations and hands-on practice. Completed relevant coursework: Machine Learning & Data Science, Algorithms, Statistics & Probability for Computing, Vector & Linear Algebra, Neural Networks, Deep Learning, and Generative AI.',
     },
     tags: {
       pt: [
